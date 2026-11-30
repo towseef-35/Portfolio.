@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Towseef Ahmad Lone — Portfolio
 
-## Getting Started
+Personal portfolio for Towseef Ahmad Lone, Full-Stack Developer. Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+Facts on the page come from the CV. Project panels are labeled concept visuals. The contact form reports success only after EmailJS accepts the message.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+The app is a standard Next.js project.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push the repository to GitHub, GitLab, or another host.
+2. Import it on [Vercel](https://vercel.com), or run `npm run build` and `npm start` on any Node.js server.
+3. Set `NEXT_PUBLIC_SITE_URL` to the public origin, for example `https://your-domain.com`. This value is used for canonical links, Open Graph URLs, and the sitemap.
+4. Set the EmailJS public variables below. Restart the server after changing them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## CV download
 
-## Deploy on Vercel
+The Download CV buttons serve `public/cv/Towseef_Ahmad_Lone_CV.pdf`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact form
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form sends through [EmailJS](https://www.emailjs.com) to `lonetowseef420@gmail.com`. It shows a success message only when EmailJS returns status 200. If the public settings are missing, or EmailJS rejects the request, the form says the message was not sent. It does not open a mail app and it does not store the message.
+
+Create `.env.local` from `.env.example` and set these public values. Do not add an EmailJS private key.
+
+```bash
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_xxxxxxx
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_xxxxxxx
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+In the EmailJS dashboard:
+
+1. Add an email service connected to `lonetowseef420@gmail.com` and copy its Service ID.
+2. Create a template. Set **To Email** to `lonetowseef420@gmail.com`. Set **Reply To** to `{{from_email}}`. Set the subject to `New Portfolio Inquiry – {{subject}}`.
+3. Use this template content:
+
+```text
+From: {{from_name}}
+
+Sender Email: {{from_email}}
+
+Message:
+{{message}}
+```
+
+4. Copy the Template ID and the account **Public Key** (Account → API Keys). Leave the private key out of the project.
+5. Restart `npm run dev` or redeploy so Next.js picks up the new variables.
+
+## Project structure
+
+- `app/` — routes, metadata, favicon, Open Graph image
+- `components/` — page sections
+- `lib/` — CV-backed content and the contact integration point
+- `public/cv/` — downloadable CV
+- `public/images/` — portrait
