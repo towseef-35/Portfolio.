@@ -70,8 +70,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F8FC" },
-    { media: "(prefers-color-scheme: dark)", color: "#101828" },
+    { media: "(prefers-color-scheme: light)", color: "#e7eefb" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b16" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -85,7 +85,7 @@ const jsonLd = {
   email: `mailto:${person.email}`,
   telephone: person.phoneDisplay,
   url: siteUrl,
-  image: `${siteUrl}/images/towseef-portrait.jpg`,
+  image: `${siteUrl}/images/towseef-portrait-warm.jpg`,
   sameAs: [person.linkedin],
   worksFor: {
     "@type": "Organization",
@@ -117,7 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-canvas font-sans text-ink">
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var s=localStorage.getItem("theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var root=document.documentElement;root.dataset.theme=t;root.classList.add("js");var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var save=navigator.connection&&navigator.connection.saveData;var seen=false;try{seen=sessionStorage.getItem("intro-seen")==="1";}catch(e){}if(reduce||save||seen)root.classList.add("intro-seen");document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta){meta.setAttribute("content",t==="dark"?"#101828":"#F7F8FC");});}catch(e){document.documentElement.dataset.theme="light";}})();`}
+          {`(function(){try{var s=localStorage.getItem("theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var root=document.documentElement;root.dataset.theme=t;root.classList.add("js");var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var save=navigator.connection&&navigator.connection.saveData;var seen=false;try{seen=sessionStorage.getItem("intro-seen")==="1";}catch(e){}if(reduce||save||seen)root.classList.add("intro-seen");document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta){meta.setAttribute("content",t==="dark"?"#070b16":"#e7eefb");});}catch(e){document.documentElement.dataset.theme="dark";}})();`}
         </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <noscript>

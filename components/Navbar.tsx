@@ -28,22 +28,7 @@ export function Navbar() {
       }
 
       setActive(current);
-
-      const theme = document.documentElement.dataset.theme;
-      if (theme === "dark") {
-        setTone("dark");
-        return;
-      }
-
-      const probe = window.scrollY + 72;
-      let surface: "dark" | "light" = "dark";
-      document.querySelectorAll<HTMLElement>("[data-surface]").forEach((section) => {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        if (top <= probe) {
-          surface = section.dataset.surface === "light" ? "light" : "dark";
-        }
-      });
-      setTone(surface);
+      setTone(document.documentElement.dataset.theme === "light" ? "light" : "dark");
     };
 
     onScroll();
@@ -95,8 +80,8 @@ export function Navbar() {
   const close = () => setOpen(false);
 
   return (
-    <header className={`site-nav fixed inset-x-0 top-0 ${scrolled || open ? "is-solid" : ""}`} data-tone={open ? "dark" : tone}>
-      <div className="shell relative z-10 flex h-[4.5rem] items-center justify-between gap-4">
+    <header className="site-nav fixed inset-x-0 top-0" data-tone={open ? "dark" : tone}>
+      <div className={`nav-glass shell relative z-10 ${scrolled || open ? "is-solid" : ""}`}>
         <a href="#home" className="group flex items-center gap-3" aria-label="Towseef Ahmad Lone, home" onClick={close}>
           <span className="grid h-10 w-10 place-items-center rounded-lg border border-line font-display text-sm font-semibold tracking-[0.08em] text-ink transition group-hover:border-glow/50">
             TL

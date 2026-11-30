@@ -1,9 +1,9 @@
 import { HeroAtmosphere } from "@/components/Chrome";
 import { HeroPortrait, RoleCycle } from "@/components/HeroMotion";
+import { PortraitAssemble } from "@/components/PortraitAssemble";
 import { hero } from "@/lib/data";
 import { person } from "@/lib/site";
 import { ArrowRight, Download } from "lucide-react";
-import Image from "next/image";
 
 export function Hero() {
   return (
@@ -15,7 +15,7 @@ export function Hero() {
       <div className="shell relative flex min-h-[100svh] flex-col pt-28 pb-16">
         <div className="grid items-center gap-y-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,0.82fr)] lg:gap-x-16">
           <div className="hero-settle order-1 lg:order-none lg:col-start-1">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-[var(--glass)] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-muted uppercase backdrop-blur-md">
               <span className="relative flex h-1.5 w-1.5" aria-hidden>
                 <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-glow" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-glow" />
@@ -23,47 +23,26 @@ export function Hero() {
               {hero.status}
             </p>
             <p className="eyebrow mt-7">{hero.eyebrow}</p>
-            <h1 className="display mt-3 max-w-[12ch] text-[clamp(3.15rem,8vw,6.6rem)] font-medium text-ink">
+            <h1 className="display text-gradient mt-3 max-w-[12ch] text-[clamp(3.15rem,8vw,6.6rem)] font-medium">
               {hero.name}
             </h1>
-            <p className="mt-5 font-mono text-sm tracking-[0.08em] text-muted">
+            <p className="mt-5 font-mono text-sm tracking-[0.08em]">
               <RoleCycle />
             </p>
             <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">{hero.experience}</p>
           </div>
 
           <HeroPortrait>
-            <span
-              className="float-delayed absolute -top-5 right-6 hidden h-14 w-14 rounded-full border border-white/15 lg:block"
-              aria-hidden
-            />
-            <div className="portrait-float">
-            <div className="portrait-frame">
-            <div className="relative overflow-hidden rounded-[1.6rem] bg-panel">
-              <div className="relative aspect-[4/5]">
-                <Image
-                  src="/images/towseef-portrait.jpg"
-                  alt="Portrait of Towseef Ahmad Lone in a light suit, seated at a glass desk with his hands clasped and a city skyline at dusk behind him."
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 90vw"
-                  className="object-cover object-[center_42%]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/40 via-transparent to-transparent" />
-                <span className="pointer-events-none absolute top-3 left-3 h-6 w-6 border-t-2 border-l-2 border-glow" aria-hidden />
-                <span className="pointer-events-none absolute right-3 bottom-3 h-6 w-6 border-r-2 border-b-2 border-glow" aria-hidden />
+            <div className="portrait-float mx-auto w-[min(78vw,340px)]">
+              <div className="portrait-frame portrait-circle">
+                <PortraitAssemble />
               </div>
-              <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
-                <span>
-                  <span className="block font-display text-sm text-ink">{person.name}</span>
-                  <span className="mt-0.5 block font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
-                    {person.title}
-                  </span>
+              <p className="card mx-auto mt-4 w-fit px-4 py-2 text-center">
+                <span className="block font-display text-sm text-ink">{person.name}</span>
+                <span className="mt-0.5 block font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
+                  {person.title}
                 </span>
-                <span className="font-display text-xs tracking-[0.16em] text-glow">TL</span>
-              </div>
-            </div>
-            </div>
+              </p>
             </div>
           </HeroPortrait>
 
@@ -72,10 +51,13 @@ export function Hero() {
               {hero.headlineLead} <span className="text-gradient">{hero.headlineAccent}</span>
             </p>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-[1.05rem]">{hero.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a className="btn btn-primary" href="#projects">
-                Explore My Work
+                View My Projects
                 <ArrowRight aria-hidden size={18} />
+              </a>
+              <a className="btn btn-ghost" href="#contact">
+                Contact Me
               </a>
               <a className="btn btn-ghost" href={person.cvPath} download={person.cvFileName}>
                 <Download aria-hidden size={18} />

@@ -57,7 +57,7 @@ export function RoleCycle() {
       <span className="sr-only">
         Full-Stack Developer. React and Next.js Developer. Web Application Developer.
       </span>
-      <span aria-hidden="true">
+      <span aria-hidden="true" className="text-gradient">
         {reduce ? roles[0] : text}
         <span className="role-caret" />
       </span>

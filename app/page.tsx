@@ -1,6 +1,6 @@
 import { About } from "@/components/About";
 import { BackToTop } from "@/components/BackToTop";
-import { Intro, ScrollProgress, ThemeReady } from "@/components/Chrome";
+import { Ambient, Intro, ScrollProgress, ThemeReady } from "@/components/Chrome";
 import { FluidCursor } from "@/components/FluidCursor";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
@@ -20,6 +20,7 @@ export default function Home() {
         Skip to content
       </a>
       <ThemeReady />
+      <Ambient />
       <Intro />
       <ScrollProgress />
       <FluidCursor />

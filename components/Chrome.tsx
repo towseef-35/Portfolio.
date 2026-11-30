@@ -18,6 +18,16 @@ const particles = [
   [92, 14],
 ];
 
+export function Ambient() {
+  return (
+    <div className="ambient" aria-hidden>
+      <span className="orb orb-a" />
+      <span className="orb orb-b" />
+      <span className="orb orb-c" />
+    </div>
+  );
+}
+
 export function HeroAtmosphere() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -58,7 +68,7 @@ export function ThemeToggle() {
           /* storage can be unavailable */
         }
         document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-          meta.setAttribute("content", next === "dark" ? "#101828" : "#F7F8FC");
+          meta.setAttribute("content", next === "dark" ? "#070b16" : "#e7eefb");
         });
         window.dispatchEvent(new Event("themechange"));
       }}

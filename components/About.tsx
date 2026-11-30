@@ -1,6 +1,9 @@
 import { about } from "@/lib/data";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Link2, ScanSearch, Sparkles } from "lucide-react";
+
+const principleIcons = [Sparkles, Link2, ScanSearch];
 
 export function About() {
   return (
@@ -49,14 +52,20 @@ export function About() {
         </Reveal>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {about.principles.map((item, index) => (
+          {about.principles.map((item, index) => {
+            const Icon = principleIcons[index] ?? Sparkles;
+            return (
             <Reveal key={item.title} delay={index * 0.12} variant="up">
               <article className="card card-hover h-full p-5 sm:p-6">
+                <span className="mb-4 grid h-10 w-10 place-items-center rounded-xl border border-line bg-white/5 text-glow">
+                  <Icon size={18} aria-hidden />
+                </span>
                 <h3 className="font-display text-xl tracking-[-0.03em] text-ink">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-12">
