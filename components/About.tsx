@@ -10,25 +10,22 @@ export function About() {
     <section id="about" data-surface="light" className="section band band-light scroll-mt-24" aria-labelledby="about-title">
       <div className="shell">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:gap-16">
-          <Reveal variant="fade">
-            <SectionHeading
-              index="01"
-              label="About"
-              title="Beyond the Code"
-              titleId="about-title"
-              lede="A working practice built across interfaces, services, and the occasional embedded system."
-            />
-          </Reveal>
+          <SectionHeading
+            index="01"
+            label="About"
+            title="Beyond the Code"
+            titleId="about-title"
+            lede="A working practice built across interfaces, services, and the occasional embedded system."
+          />
           <div className="mt-8 space-y-5 text-base leading-7 text-muted sm:text-[1.05rem]">
-            {about.paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph} variant="up" delay={index * 0.12}>
-                <p>{paragraph}</p>
-              </Reveal>
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="about-line">
+                {paragraph}
+              </p>
             ))}
           </div>
 
-          <Reveal delay={0.12} variant="scale">
-            <aside className="card p-6 sm:p-7" aria-label="Profile summary">
+          <aside className="about-profile card p-6 sm:p-7" aria-label="Profile summary">
               <p className="eyebrow">Profile</p>
               <dl className="mt-6 space-y-5">
                 {about.plate.map((row) => (
@@ -39,7 +36,6 @@ export function About() {
                 ))}
               </dl>
             </aside>
-          </Reveal>
         </div>
 
         <Reveal delay={0.05}>

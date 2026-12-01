@@ -1,6 +1,11 @@
 import { HeroAtmosphere } from "@/components/Chrome";
+import { CodeField } from "@/components/CodeField";
+import { HeroCinema } from "@/components/HeroCinema";
 import { HeroPortrait, RoleCycle } from "@/components/HeroMotion";
 import { PortraitAssemble } from "@/components/PortraitAssemble";
+import { NameMark } from "@/components/NameMark";
+import { VoiceIntro } from "@/components/VoiceIntro";
+import { Words } from "@/components/Words";
 import { hero } from "@/lib/data";
 import { person } from "@/lib/site";
 import { ArrowRight, Download } from "lucide-react";
@@ -8,8 +13,11 @@ import { ArrowRight, Download } from "lucide-react";
 export function Hero() {
   return (
     <section id="home" data-surface="dark" className="band band-dark hero-band relative">
+      <HeroCinema />
+      <CodeField />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <HeroAtmosphere />
+        <div className="hero-pointer" />
       </div>
 
       <div className="shell relative flex min-h-[100svh] flex-col pt-28 pb-16">
@@ -23,13 +31,12 @@ export function Hero() {
               {hero.status}
             </p>
             <p className="eyebrow mt-7">{hero.eyebrow}</p>
-            <h1 className="display text-gradient mt-3 max-w-[12ch] text-[clamp(3.15rem,8vw,6.6rem)] font-medium">
-              {hero.name}
-            </h1>
+            <NameMark name={hero.name} />
             <p className="mt-5 font-mono text-sm tracking-[0.08em]">
               <RoleCycle />
             </p>
             <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">{hero.experience}</p>
+            <VoiceIntro />
           </div>
 
           <HeroPortrait>
@@ -47,8 +54,9 @@ export function Hero() {
           </HeroPortrait>
 
           <div className="hero-settle hero-settle-delay-2 order-2 lg:order-none lg:col-start-1">
-            <p className="max-w-xl font-display text-[1.65rem] leading-[1.15] font-medium tracking-[-0.035em] text-ink sm:text-4xl">
-              {hero.headlineLead} <span className="text-gradient">{hero.headlineAccent}</span>
+            <p className="split-title max-w-xl font-display text-[1.65rem] leading-[1.15] font-medium tracking-[-0.035em] text-ink sm:text-4xl">
+              <Words text={hero.headlineLead} />{" "}
+              <Words text={hero.headlineAccent} className="text-gradient" />
             </p>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-[1.05rem]">{hero.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -71,7 +79,9 @@ export function Hero() {
           href="#about"
           className="mt-14 inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-muted uppercase"
         >
-          <span className="scroll-line" aria-hidden />
+          <span className="scroll-line" aria-hidden>
+            <span className="scroll-dot" />
+          </span>
           Scroll
         </a>
       </div>

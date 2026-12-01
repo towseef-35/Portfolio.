@@ -10,6 +10,7 @@ import {
 } from "@/lib/contact";
 import { person } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
+import { Words } from "@/components/Words";
 import { Download, LoaderCircle, Mail, Phone, Send } from "lucide-react";
 import { FormEvent, useRef, useState } from "react";
 
@@ -89,20 +90,20 @@ export function Contact() {
     <section id="contact" data-surface="light" className="section band band-light scroll-mt-24" aria-labelledby="contact-title">
       <div className="shell">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <Reveal>
+          <div>
             <p className="eyebrow">
               08 <span className="mx-2 text-faint">/</span> Contact
             </p>
             <h2
               id="contact-title"
-              className="mt-4 font-display text-4xl font-medium tracking-[-0.04em] text-ink sm:text-5xl"
+              className="split-title contact-display mt-4 font-display font-medium tracking-[-0.045em] text-ink"
             >
-              {contactCopy.headline}
+              <Words text={contactCopy.headline} />
             </h2>
             <p className="mt-5 max-w-md text-base leading-7 text-muted sm:text-lg">{contactCopy.text}</p>
 
-            <ul className="mt-8 space-y-3">
-              <li>
+            <ul className="contact-links mt-8 space-y-3">
+              <li className="contact-link">
                 <a
                   className="card card-hover flex items-center gap-4 px-4 py-4"
                   href={`mailto:${contactCopy.email}`}
@@ -114,7 +115,7 @@ export function Contact() {
                   </span>
                 </a>
               </li>
-              <li>
+              <li className="contact-link">
                 <a className="card card-hover flex items-center gap-4 px-4 py-4" href={contactCopy.phoneHref}>
                   <Phone className="text-glow" size={18} aria-hidden />
                   <span>
@@ -123,7 +124,7 @@ export function Contact() {
                   </span>
                 </a>
               </li>
-              <li>
+              <li className="contact-link">
                 <a
                   className="card card-hover flex items-center gap-4 px-4 py-4"
                   href={contactCopy.linkedin}
@@ -143,7 +144,7 @@ export function Contact() {
               <Download aria-hidden size={18} />
               Download My CV
             </a>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.08}>
             <form className="card contact-panel p-5 sm:p-7" onSubmit={onSubmit} noValidate aria-busy={pending}>

@@ -101,16 +101,19 @@ export function ThemeReady() {
 }
 
 export function ScrollProgress() {
-  const ref = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
+    const horizontal = bar.current;
+    const vertical = rail.current;
+    if (!horizontal || !vertical) return;
 
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
-      node.style.transform = `scaleX(${progress})`;
+      horizontal.style.transform = `scaleX(${progress})`;
+      vertical.style.transform = `scaleY(${progress})`;
     };
 
     onScroll();
@@ -118,7 +121,12 @@ export function ScrollProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return <div ref={ref} className="scroll-progress" aria-hidden />;
+  return (
+    <>
+      <div ref={bar} className="scroll-progress" aria-hidden />
+      <div ref={rail} className="scroll-progress-y" aria-hidden />
+    </>
+  );
 }
 
 export function Cursor() {

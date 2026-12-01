@@ -8,20 +8,19 @@ export function Education() {
     <>
     <section id="education" data-surface="light" className="section band band-light scroll-mt-24" aria-labelledby="education-title">
       <div className="shell">
-        <Reveal>
-          <SectionHeading
-            index="05"
-            label="Education"
-            title="Education"
-            titleId="education-title"
-            lede="Formal study in electronics and communication, and higher secondary school. Dates are omitted where the CV does not list them."
-          />
-        </Reveal>
+        <SectionHeading
+          index="05"
+          label="Education"
+          title="Education"
+          titleId="education-title"
+          lede="Formal study in electronics and communication, and higher secondary school. Dates are omitted where the CV does not list them."
+        />
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+        <div className="edu-timeline relative mt-12">
+          <span className="edu-fill" aria-hidden />
+          <div className="grid gap-4 lg:grid-cols-2">
           {education.map((item, index) => (
-            <Reveal key={item.credential} delay={index * 0.12} variant="up">
-              <article className="card card-hover flex h-full flex-col justify-between p-6 sm:p-8">
+              <article key={item.credential} className="edu-card card card-hover flex h-full flex-col justify-between p-6 sm:p-8">
                 <div>
                   <p className="font-mono text-[11px] tracking-[0.16em] text-glow uppercase">0{index + 1}</p>
                   <h3 className="mt-4 font-display text-2xl tracking-[-0.03em] text-ink sm:text-3xl">
@@ -36,8 +35,8 @@ export function Education() {
                   <span className="mt-1 block font-display text-4xl tracking-[-0.04em] text-ink">{item.value}</span>
                 </p>
               </article>
-            </Reveal>
           ))}
+          </div>
         </div>
 
       </div>

@@ -2,43 +2,89 @@
 
 import { ThemeToggle } from "@/components/Chrome";
 import { navLinks } from "@/lib/data";
+import { smoothScrollTo } from "@/lib/scroll";
 import { person } from "@/lib/site";
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState, type MouseEvent } from "react";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [tone, setTone] = useState<"dark" | "light">("dark");
   const [active, setActive] = useState<string>(navLinks[0].id);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const ids = navLinks.map((link) => link.id);
-
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-      const marker = window.scrollY + 120;
-      let current = ids[0];
-
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top <= marker) current = id;
-      }
-
-      setActive(current);
-      setTone(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onTheme = () => setTone(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
     onScroll();
+    onTheme();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("themechange", onScroll);
+    window.addEventListener("themechange", onTheme);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("themechange", onScroll);
+      window.removeEventListener("themechange", onTheme);
     };
   }, []);
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((section): section is HTMLElement => section instanceof HTMLElement);
+    if (sections.length === 0) return;
+
+    const ratios = new Map<string, number>();
+    const pick = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 160 && window.scrollY >= max - 32) {
+        setActive((current) => (current === "contact" ? current : "contact"));
+        return;
+      }
+
+      const focus = window.innerHeight * 0.34;
+      let best = "";
+      let bestDistance = Number.POSITIVE_INFINITY;
+      for (const link of navLinks) {
+        if ((ratios.get(link.id) ?? 0) <= 0) continue;
+        const section = document.getElementById(link.id);
+        if (!section) continue;
+        const distance = Math.abs(section.getBoundingClientRect().top - focus);
+        if (distance < bestDistance) {
+          best = link.id;
+          bestDistance = distance;
+        }
+      }
+      if (!best) return;
+      setActive((current) => (current === best ? current : best));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        pick();
+      },
+      {
+        rootMargin: "-12% 0px -40% 0px",
+        threshold: [0, 0.15, 0.35, 0.6],
+      },
+    );
+
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  function goTo(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    const section = document.getElementById(id);
+    if (!section) return;
+    event.preventDefault();
+    setActive(id);
+    smoothScrollTo(section, Boolean(reduceMotion));
+    window.history.pushState(null, "", `#${id}`);
+    close();
+  }
 
   useEffect(() => {
     const root = document.documentElement;
@@ -82,7 +128,7 @@ export function Navbar() {
   return (
     <header className="site-nav fixed inset-x-0 top-0" data-tone={open ? "dark" : tone}>
       <div className={`nav-glass shell relative z-10 ${scrolled || open ? "is-solid" : ""}`}>
-        <a href="#home" className="group flex items-center gap-3" aria-label="Towseef Ahmad Lone, home" onClick={close}>
+        <a href="#home" className="group flex items-center gap-3" aria-label="Towseef Ahmad Lone, home" onClick={(event) => goTo(event, "home")}>
           <span className="grid h-10 w-10 place-items-center rounded-lg border border-line font-display text-sm font-semibold tracking-[0.08em] text-ink transition group-hover:border-glow/50">
             TL
           </span>
@@ -105,8 +151,16 @@ export function Navbar() {
                 className={`nav-link px-3 py-2 text-sm transition-colors ${
                   isActive ? "text-ink" : "text-muted hover:text-ink"
                 }`}
+                onClick={(event) => goTo(event, link.id)}
               >
-                {link.label}
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-pill"
+                    transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                ) : null}
+                <span className="relative z-[1]">{link.label}</span>
               </a>
             );
           })}
@@ -145,7 +199,7 @@ export function Navbar() {
                 initial={false}
                 animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                 transition={{ duration: 0.35, delay: open ? 0.05 + index * 0.055 : 0, ease: [0.22, 1, 0.36, 1] }}
-                onClick={close}
+                onClick={(event) => goTo(event, link.id)}
               >
                 <span className="menu-index">{String(index + 1).padStart(2, "0")}</span>
                 <span className="menu-label">{link.label}</span>

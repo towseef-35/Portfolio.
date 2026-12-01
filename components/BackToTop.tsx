@@ -1,5 +1,6 @@
 "use client";
 
+import { smoothScrollTo } from "@/lib/scroll";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -30,7 +31,8 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       onClick={() => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        document.getElementById("home")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        const home = document.getElementById("home");
+        if (home) smoothScrollTo(home, reduce);
       }}
     >
       <svg className="backtop-ring" viewBox="0 0 44 44" aria-hidden>
