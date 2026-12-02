@@ -65,8 +65,16 @@ export function NameMark({ name }: { name: string }) {
         if (!mouse || !hero) return;
         const rotX = gsap.quickTo(mouse, "rotationX", { duration: 0.7, ease: "power3.out" });
         const rotY = gsap.quickTo(mouse, "rotationY", { duration: 0.7, ease: "power3.out" });
+        let rect = hero.getBoundingClientRect();
+        let pending = 0;
+        const refresh = () => {
+          if (pending) return;
+          pending = requestAnimationFrame(() => {
+            pending = 0;
+            rect = hero.getBoundingClientRect();
+          });
+        };
         const move = (event: PointerEvent) => {
-          const rect = hero.getBoundingClientRect();
           const px = (event.clientX - rect.left) / rect.width - 0.5;
           const py = (event.clientY - rect.top) / rect.height - 0.5;
           rotY(px * 12);
@@ -76,11 +84,16 @@ export function NameMark({ name }: { name: string }) {
           rotX(0);
           rotY(0);
         };
+        hero.addEventListener("pointerenter", refresh);
         hero.addEventListener("pointermove", move);
         hero.addEventListener("pointerleave", leave);
+        window.addEventListener("scroll", refresh, { passive: true });
         return () => {
+          cancelAnimationFrame(pending);
+          hero.removeEventListener("pointerenter", refresh);
           hero.removeEventListener("pointermove", move);
           hero.removeEventListener("pointerleave", leave);
+          window.removeEventListener("scroll", refresh);
         };
       });
 

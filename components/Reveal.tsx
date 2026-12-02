@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -38,14 +38,25 @@ type RevealProps = {
 
 export function Reveal({ children, className, delay = 0, variant = "up", amount = 0.22 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const entered = useInView(ref, { amount, once: false });
-  const anyVisible = useInView(ref, { amount: 0, once: false });
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (entered) setShown(true);
-    else if (!anyVisible) setShown(false);
-  }, [entered, anyVisible]);
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= amount) setShown(true);
+        else if (!entry.isIntersecting) setShown(false);
+      },
+      { threshold: [0, amount] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [amount]);
 
   const duration = variant === "fade" ? 0.5 : 0.6;
 

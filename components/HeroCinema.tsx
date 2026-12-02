@@ -11,13 +11,16 @@ export function HeroCinema() {
     if (!video || !home) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = window.matchMedia("(max-width: 767px)");
     let visible = false;
 
     const sync = () => {
-      if (reduce.matches || !visible) {
+      if (reduce.matches || !visible || document.hidden) {
         video.pause();
         return;
       }
+      const next = narrow.matches ? "/video/hero-mobile.mp4" : "/video/hero.mp4";
+      if (video.getAttribute("src") !== next) video.src = next;
       video.muted = true;
       void video.play().catch(() => {});
     };
@@ -31,10 +34,14 @@ export function HeroCinema() {
     );
     observer.observe(home);
     reduce.addEventListener("change", sync);
+    narrow.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
       observer.disconnect();
       reduce.removeEventListener("change", sync);
+      narrow.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
   }, []);
@@ -44,15 +51,12 @@ export function HeroCinema() {
       <video
         ref={videoRef}
         className="hero-cinema-video"
-        poster="/video/hero-poster.jpg"
+        poster="/video/hero-poster.webp"
         muted
         loop
         playsInline
-        preload="metadata"
-      >
-        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
+        preload="none"
+      />
       <div className="hero-cinema-shade" />
     </div>
   );

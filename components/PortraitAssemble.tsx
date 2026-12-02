@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 const COLS = 5;
 const ROWS = 4;
 const COUNT = COLS * ROWS;
-const SRC = "/images/towseef-portrait-warm.jpg";
+const SRC = "/images/towseef-portrait-warm.webp";
 const ALT =
   "Close portrait of Towseef Ahmad Lone in a light suit and patterned tie, with one hand resting near his chin in warm light.";
 
@@ -136,6 +136,8 @@ export function PortraitAssemble() {
                     src={SRC}
                     alt=""
                     draggable={false}
+                    decoding="async"
+                    fetchPriority="low"
                     className="pointer-events-none absolute max-w-none object-cover"
                     style={{
                       width: `${COLS * 100}%`,
@@ -158,6 +160,7 @@ export function PortraitAssemble() {
           alt={ALT}
           fill
           priority
+          unoptimized
           sizes="(min-width: 1024px) 340px, 78vw"
           className="object-cover object-[center_32%]"
         />

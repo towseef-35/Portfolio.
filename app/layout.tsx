@@ -8,12 +8,14 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  weight: ["400", "500"],
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space",
   display: "swap",
+  weight: ["500", "600"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -21,6 +23,7 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   display: "swap",
   weight: ["400", "500"],
+  preload: false,
 });
 
 const siteUrl = getSiteUrl();
@@ -85,7 +88,7 @@ const jsonLd = {
   email: `mailto:${person.email}`,
   telephone: person.phoneDisplay,
   url: siteUrl,
-  image: `${siteUrl}/images/towseef-portrait-warm.jpg`,
+  image: `${siteUrl}/images/towseef-portrait-warm.webp`,
   sameAs: [person.linkedin],
   worksFor: {
     "@type": "Organization",

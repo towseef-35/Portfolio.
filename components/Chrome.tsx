@@ -109,16 +109,25 @@ export function ScrollProgress() {
     const vertical = rail.current;
     if (!horizontal || !vertical) return;
 
-    const onScroll = () => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
       horizontal.style.transform = `scaleX(${progress})`;
       vertical.style.transform = `scaleY(${progress})`;
     };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(paint);
+    };
 
-    onScroll();
+    paint();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

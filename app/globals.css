@@ -1760,6 +1760,16 @@ html[data-theme="light"] .name-shade {
 @media (max-width: 767px) {
   .hero-cinema-video {
     object-position: center 28%;
+    filter: blur(1.25px);
+  }
+
+  .orb,
+  .hero-glow,
+  .hero-shape-a,
+  .hero-shape-b,
+  .hero-particles span,
+  .portrait-spark {
+    animation: none;
   }
 }
 

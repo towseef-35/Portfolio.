@@ -243,13 +243,28 @@ async function boot(state: { alive: boolean; destroy?: Destroy }) {
     if (!hero || !glow) return;
     const x = gsap.quickTo(glow, "x", { duration: 0.7, ease: "power3.out" });
     const y = gsap.quickTo(glow, "y", { duration: 0.7, ease: "power3.out" });
+    let rect = hero.getBoundingClientRect();
+    let pending = 0;
+    const refresh = () => {
+      if (pending) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        rect = hero.getBoundingClientRect();
+      });
+    };
     const move = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
       x(event.clientX - rect.left - rect.width / 2);
       y(event.clientY - rect.top - rect.height * 0.42);
     };
+    hero.addEventListener("pointerenter", refresh);
     hero.addEventListener("pointermove", move);
-    return () => hero.removeEventListener("pointermove", move);
+    window.addEventListener("scroll", refresh, { passive: true });
+    return () => {
+      cancelAnimationFrame(pending);
+      hero.removeEventListener("pointerenter", refresh);
+      hero.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", refresh);
+    };
   });
 
   mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {

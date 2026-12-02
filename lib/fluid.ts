@@ -303,8 +303,8 @@ export function startFluid(canvas: HTMLCanvasElement) {
     antialias: false,
     depth: false,
     stencil: false,
-    powerPreference: "high-performance",
-    preserveDrawingBuffer: true,
+    powerPreference: "default",
+    preserveDrawingBuffer: false,
   });
   if (!gl || gl.isContextLost()) return null;
 
@@ -377,9 +377,9 @@ export function startFluid(canvas: HTMLCanvasElement) {
       canvas.width = w;
       canvas.height = h;
     }
-    const simW = Math.max(96, Math.min(lite ? 150 : 240, Math.round(w / (lite ? 7 : 4.5))));
-    const simH = Math.max(64, Math.round(simW * (h / w)));
-    const dyeW = Math.min(lite ? 340 : 560, simW * 2);
+    const simW = Math.max(80, Math.min(lite ? 112 : 168, Math.round(w / (lite ? 8 : 6))));
+    const simH = Math.max(56, Math.round(simW * (h / w)));
+    const dyeW = Math.min(lite ? 240 : 360, simW * 2);
     const dyeH = Math.max(64, Math.round(dyeW * (h / w)));
     destroyTargets();
     velocity = doubleFBO(gl, simW, simH, 0.5);
@@ -472,7 +472,7 @@ export function startFluid(canvas: HTMLCanvasElement) {
     });
     pressure.swap();
 
-    const iterations = lite ? 10 : 18;
+    const iterations = lite ? 6 : 10;
     for (let i = 0; i < iterations; i += 1) {
       draw(pressure.write, prog.pressure, () => {
         bind(0, pressure!.read.tex);
@@ -576,8 +576,8 @@ export function startFluid(canvas: HTMLCanvasElement) {
   };
 
   const onPoint = (event: PointerEvent, seed: boolean) => {
-    const under = document.elementFromPoint(event.clientX, event.clientY);
-    const surface = under?.closest("[data-surface]")?.getAttribute("data-surface");
+    const target = event.target;
+    const surface = target instanceof Element ? target.closest("[data-surface]")?.getAttribute("data-surface") : null;
     vivid = document.documentElement.dataset.theme === "dark" || surface !== "light";
     const x = event.clientX / window.innerWidth;
     const y = 1 - event.clientY / window.innerHeight;
